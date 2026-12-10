@@ -24,6 +24,30 @@
           "value": "该同余猜想断言，这个指数生成函数在每个正指标处的数列项都有相同的末位数字。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at zero with a(0)=1. The conjecture starts at one, where the entry gives a(1)=3. Indices above one are all included without a cutoff.",
+        "correspondence": {
+          "conclusion": "For each permitted index the normalized rational coefficient equals the rational image of an integer z with Int.ModEq 10 z 3.",
+          "correspondence": "The PARI program has the same inverse, multiplication order, coefficient degree and factorial. Its integer congruence sentence becomes the guarded existential with both equality and congruence.",
+          "definitions": "Take the reciprocal of the formal cosine minus formal sine times formal hyperbolic sine over the rationals. Extract the degree 2n coefficient and multiply it by (2n) factorial.",
+          "hypotheses": "The assertion applies to a natural index n with 1 ≤ n. The denominator’s constant coefficient one follows from the fixed Taylor series, and the formal construction needs no convergence condition.",
+          "reviewer": "site-review-2v4auATkt_xg9jdT90zg3adcKwEwomTuyIZfx_1GjMw",
+          "scope": "The target covers the complete positive-index congruence in the first FORMULA. The second FORMULA is Kotesovec’s independent asymptotic assertion about the same sequence.",
+          "source_statement": "The first FORMULA of OEIS A227051 states the congruence a(n) == 3 (mod 10) for n>0 as a conjecture. The NAME and PARI program identify the exact sequence."
+        },
+        "dependencies": "The frozen target uses the Mathlib formal trigonometric series and the explicit hyperbolic series definition. The separately pinned TrureTuring theorem is prior proof evidence.",
+        "domains": "Formal series and coeff values are over ℚ, degree and sequence indices are in ℕ, and the witness and the congruence are in ℤ.",
+        "evidence": {
+          "audit_sha256": "504c7db457b95007263711b73e5de672f9488465d8f7fe4c527cc93b7e1177d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8838483ff8c637ee917d3bf4a8dcef76c5dbe485f90b325e131fa2036994d565"
+        },
+        "nonvacuity": "The fixed denominator has constant coefficient one, its reciprocal exists, and one is an admissible index. Integrality is a consequence to prove.",
+        "preparer": "site-publication-26ec93c38f53bfcba5f98c202da23e2566047022",
+        "reviewer": "site-review-2v4auATkt_xg9jdT90zg3adcKwEwomTuyIZfx_1GjMw",
+        "source_sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525",
+        "target_digest": "89ae7a5d2d70b878372e91cd0eb0c24590955f31773cbad1a9b4da59b3b83c29"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "26ec93c38f53bfcba5f98c202da23e2566047022",
         "sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89ae7a5d2d70b878372e91cd0eb0c24590955f31773cbad1a9b4da59b3b83c29"
     }
   }
