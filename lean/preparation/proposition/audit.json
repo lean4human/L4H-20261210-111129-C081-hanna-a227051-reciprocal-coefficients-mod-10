@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero, the cosine coefficient is one and both sine coefficients are zero. This makes the denominator constant coefficient one.",
+      "clause": "formal-taylor-series",
+      "conclusion": "The denominator is the formal cosine minus the product of the formal sine and the formal hyperbolic sine.",
+      "definitions": "Mathlib supplies formal cosine and sine. The explicit sinhSeries assigns zero to even degrees and reciprocal factorial to odd degrees.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.WellKnown provides cosine and sine. PowerSeries.mk builds the rational hyperbolic sine.",
+      "hypotheses": "All coefficients lie in ℚ, so the factorial denominators are legitimate. This is a formal construction with no analytic assumption.",
+      "nonvacuity": "The coefficient rules specify genuine rational series at all degrees, including degree zero, independently of the conjecture.",
+      "quantifiers": "The three series are fixed. Their coefficients are indexed by natural degrees through the formal series ring.",
+      "scope_and_credit": "The Taylor expressions interpret the functions in the NAME and PARI program of Hanna’s sequence in A227051.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reciprocal has constant coefficient one as well, which yields the initial source term a(0)=1.",
+      "clause": "reciprocal",
+      "conclusion": "The Lean let for reciprocal is exactly the rational formal inverse displayed in the frozen statement.",
+      "definitions": "The product sin(x) sinh(x) is subtracted from cos(x), and the inverse applies to the whole resulting series.",
+      "dependencies": "The target uses the formal PowerSeries inverse over ℚ. Its availability as an actual reciprocal follows from the unit constant coefficient.",
+      "hypotheses": "The fixed denominator has constant term one. This unit criterion follows from the Taylor coefficients and adds no hypothesis on the index.",
+      "nonvacuity": "The denominator is a unit of the series ring, so this formal inverse agrees with the generating series in the source.",
+      "quantifiers": "One fixed rational formal series is inverted before taking coefficients for any index.",
+      "scope_and_credit": "The inverse comes from the NAME and the PARI program. The real root appearing in the second FORMULA belongs to the separate asymptotic assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the formula yields the series constant coefficient because 0! is one. At n=1 the source example yields 3.",
+      "clause": "normalized-even-coefficient",
+      "conclusion": "Lean defines a as the rational value of the degree 2*n coefficient multiplied by the cast of (2*n).factorial.",
+      "definitions": "The factorial of the selected degree multiplies its rational coefficient. This agrees exactly with the PARI coefficient program.",
+      "dependencies": "This step uses coefficient extraction in formal power series and natural factorial cast to ℚ. It matches the pinned eCoeff specialization.",
+      "hypotheses": "The reciprocal is fixed and exists over ℚ. Formation of a(n) requires no integrality assumption.",
+      "nonvacuity": "The definition gives an actual rational value for every index and retains the normalization needed for the source sequence.",
+      "quantifiers": "The definition takes every natural n, including zero, and selects the formal coefficient in degree 2*n.",
+      "scope_and_credit": "The normalization belongs to the NAME, EXAMPLE and PARI program for A227051. Odd powers are omitted in its indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument first applies at n=1. The term a(0)=1 is part of the sequence and lies outside this congruence claim.",
+      "clause": "positive-index",
+      "conclusion": "All positive indices are included. There is no finite test range or index bound above.",
+      "definitions": "For the natural index of a(n), the frozen lower bound 1 ≤ n is exactly the source condition n>0.",
+      "dependencies": "The guard uses only the natural number order and the index already specified by the source coefficient formula.",
+      "hypotheses": "The lower bound on the natural index is the only hypothesis for the asserted congruence.",
+      "nonvacuity": "The index one satisfies the guard and is the first term with the conjectured residual value.",
+      "quantifiers": "The universal natural index is guarded by 1 ≤ n and the existential is inside that quantifier, so the witness may vary with n.",
+      "scope_and_credit": "The positive range is the one in Hanna’s first FORMULA. The sequence OFFSET and EXAMPLE identify zero as its initial term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The EXAMPLE gives witness 3 for n=1. The theorem does not require a witness at n=0.",
+      "clause": "integer-witness",
+      "conclusion": "The first conjunct turns the rational coefficient into an actual integer value for the ordinary modular congruence.",
+      "definitions": "The rational coefficient a(n) equals the image of z under the integer-to-rational cast.",
+      "dependencies": "The witness depends on the specified rational a. The formal target uses equality in ℚ and the ordinary cast from ℤ.",
+      "hypotheses": "Integrality is part of the conclusion. The antecedent requires a positive index and imposes no integrality hypothesis.",
+      "nonvacuity": "The rational equality determines the integer witness uniquely by injectivity of the integer-to-rational cast.",
+      "quantifiers": "Each natural n satisfying the guard has its own integer witness, and the congruence refers to that same witness.",
+      "scope_and_credit": "The witness makes explicit the integer meaning of Hanna’s a(n) == 3 (mod 10) when a is defined through rational series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive term is 3. The excluded term a(0)=1 illustrates the necessity of the source guard.",
+      "clause": "residue",
+      "conclusion": "The target asserts the positive direction of the first FORMULA, namely residue 3 modulo 10 for all positive indices.",
+      "definitions": "Int.ModEq 10 z 3 is congruence of the integer witness with integer 3 at modulus 10.",
+      "dependencies": "Int.ModEq implements integer residues after the cast equality identifies the rational coefficient with an integer.",
+      "hypotheses": "The same witness must satisfy rational equality and congruence under the guard 1 ≤ n.",
+      "nonvacuity": "Since a(1)=3 and a(2)=53 in the source, the residue clause governs genuine positive-index coefficients.",
+      "quantifiers": "The modular conclusion is required for the witness at each natural n in the entire positive range.",
+      "scope_and_credit": "Paul D. Hanna receives conjecture credit for the first FORMULA. The fixed TrureTuring result proves that full congruence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8838483ff8c637ee917d3bf4a8dcef76c5dbe485f90b325e131fa2036994d565",
+  "repository": "lean4human/L4H-20261210-111129-C081-hanna-a227051-reciprocal-coefficients-mod-10",
+  "reviewer_operation": "site-review-2v4auATkt_xg9jdT90zg3adcKwEwomTuyIZfx_1GjMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first FORMULA of OEIS A227051 is the whole conjecture registered here. The NAME, OFFSET, EXAMPLE and PARI program fix the rational formal reciprocal, the degree 2n extraction and the (2n) factorial factor. The six anchored clauses account for those definitions, invertibility, the full positive natural range, rational equality to an integer witness, and the congruence of that witness modulo 10. The second FORMULA is a separately attributed asymptotic assertion.",
+  "source_digest": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525",
+  "target_id": "proposition"
+}

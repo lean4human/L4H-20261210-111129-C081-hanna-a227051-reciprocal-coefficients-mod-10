@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the formal Taylor series of $\\cos x$, $\\sin x$, and $\\sinh x$ over $\\mathbb{Q}$.",
+      "id": "formal-taylor-series",
+      "lean_fragment": "  let sinhSeries : PowerSeries ℚ :=\n    PowerSeries.mk fun m => if Even m then 0 else (m.factorial : ℚ)⁻¹\n  let denominator : PowerSeries ℚ :=\n    PowerSeries.cos ℚ - PowerSeries.sin ℚ * sinhSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator has constant coefficient $1$, so its reciprocal is defined in $\\mathbb{Q}[[x]]$.",
+      "id": "reciprocal",
+      "lean_fragment": "  let denominator : PowerSeries ℚ :=\n    PowerSeries.cos ℚ - PowerSeries.sin ℚ * sinhSeries\n  let reciprocal : PowerSeries ℚ := denominator⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, set $a(n)=(2n)![x^{2n}]A(x)$.",
+      "id": "normalized-even-coefficient",
+      "lean_fragment": "  let a (n : ℕ) : ℚ :=\n    ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) reciprocal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 1$ there is an integer $z$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∃ z : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an integer $z$ such that $a(n)=z$ in $\\mathbb{Q}$",
+      "id": "integer-witness",
+      "lean_fragment": "∃ z : ℤ, a n = (z : ℚ) ∧ Int.ModEq 10 z 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $z\\equiv 3\\pmod{10}$.",
+      "id": "residue",
+      "lean_fragment": "a n = (z : ℚ) ∧ Int.ModEq 10 z 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26ec93c38f53bfcba5f98c202da23e2566047022",
+  "reading": {
+    "en": {
+      "contribution": "The target transcribes the first FORMULA using rational formal power series and an explicit integer witness for the normalized coefficient at each positive index.",
+      "credit": "Paul D. Hanna is credited for the A227051 conjecture. The entry is dated 29 June 2013. The cited TrureTuring theorem supplies the subsequent formal proof, and the separately signed asymptotic formula is due to Vaclav Kotesovec.",
+      "motivation": "The conjecture predicts a constant final digit throughout the positive-index part of Hanna’s reciprocal exponential generating sequence.",
+      "statement": "Let $A(x)=(\\cos x-\\sin x\\,\\sinh x)^{-1}$ in $\\mathbb{Q}[[x]]$. For each $n\\in\\mathbb{N}$, set $a(n)=(2n)![x^{2n}]A(x)$. Prove that for every $n\\ge 1$ there is an integer $z$ such that $a(n)=z$ in $\\mathbb{Q}$ and $z\\equiv 3\\pmod{10}$.",
+      "title": "Hanna’s OEIS A227051 conjecture on reciprocal coefficients modulo 10"
+    },
+    "zh": {
+      "contribution": "本站目标将第一条 FORMULA 写成有理形式幂级数命题，并为每个正指标的阶乘归一化系数显式引入整数见证。",
+      "credit": "A227051 的同余猜想归于 Paul D. Hanna，条目署期为 2013 年 6 月 29 日。所引 TrureTuring 定理是后续形式化证明。另列的渐近式由 Vaclav Kotesovec 署名。",
+      "motivation": "这条猜想断言 Hanna 所定义的倒数指数生成函数在每个正指标对应的数列项上都有相同的末位数字。",
+      "statement": "在 $\\mathbb{Q}[[x]]$ 中，令 $A(x)=(\\cos x-\\sin x\\,\\sinh x)^{-1}$。对每个 $n\\in\\mathbb{N}$，定义 $a(n)=(2n)![x^{2n}]A(x)$。证明对每个 $n\\ge 1$，都存在整数 $z$，使得 $a(n)=z$ 在 $\\mathbb{Q}$ 中成立，且 $z\\equiv 3\\pmod{10}$。",
+      "title": "Hanna 的 OEIS A227051 倒数级数系数模 10 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111129-C081-hanna-a227051-reciprocal-coefficients-mod-10",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at zero with a(0)=1. The conjecture starts at one, where the entry gives a(1)=3. Indices above one are all included without a cutoff.",
+    "correspondence": {
+      "conclusion": "For each permitted index the normalized rational coefficient equals the rational image of an integer z with Int.ModEq 10 z 3.",
+      "correspondence": "The PARI program has the same inverse, multiplication order, coefficient degree and factorial. Its integer congruence sentence becomes the guarded existential with both equality and congruence.",
+      "definitions": "Take the reciprocal of the formal cosine minus formal sine times formal hyperbolic sine over the rationals. Extract the degree 2n coefficient and multiply it by (2n) factorial.",
+      "hypotheses": "The assertion applies to a natural index n with 1 ≤ n. The denominator’s constant coefficient one follows from the fixed Taylor series, and the formal construction needs no convergence condition.",
+      "reviewer": "site-review-2v4auATkt_xg9jdT90zg3adcKwEwomTuyIZfx_1GjMw",
+      "scope": "The target covers the complete positive-index congruence in the first FORMULA. The second FORMULA is Kotesovec’s independent asymptotic assertion about the same sequence.",
+      "source_statement": "The first FORMULA of OEIS A227051 states the congruence a(n) == 3 (mod 10) for n>0 as a conjecture. The NAME and PARI program identify the exact sequence."
+    },
+    "dependencies": "The frozen target uses the Mathlib formal trigonometric series and the explicit hyperbolic series definition. The separately pinned TrureTuring theorem is prior proof evidence.",
+    "domains": "Formal series and coeff values are over ℚ, degree and sequence indices are in ℕ, and the witness and the congruence are in ℤ.",
+    "nonvacuity": "The fixed denominator has constant coefficient one, its reciprocal exists, and one is an admissible index. Integrality is a consequence to prove.",
+    "preparer": "site-publication-26ec93c38f53bfcba5f98c202da23e2566047022",
+    "reviewer": "site-review-2v4auATkt_xg9jdT90zg3adcKwEwomTuyIZfx_1GjMw",
+    "source_sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525",
+    "target_digest": "89ae7a5d2d70b878372e91cd0eb0c24590955f31773cbad1a9b4da59b3b83c29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A227051, revision 10, first FORMULA, “a(n) == 3 (mod 10) for n>0 (conjecture).” The NAME, OFFSET, EXAMPLE, and PARI program in PROG specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A227051. TrureTuring proves the full assertion in D5.S1.Recurrence.Residue.HannaMixedTrigHyperbolicModTen.result at the cited commit.",
+    "revision": "26ec93c38f53bfcba5f98c202da23e2566047022",
+    "sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525"
+  },
+  "source_digest": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525",
+  "sources": {
+    "README.md": {
+      "sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.WellKnown\n\n/-- The positive-index congruence in the first FORMULA of OEIS A227051. -/\ndef wishpool_target_prop : Prop :=\n  let sinhSeries : PowerSeries ℚ :=\n    PowerSeries.mk fun m => if Even m then 0 else (m.factorial : ℚ)⁻¹\n  let denominator : PowerSeries ℚ :=\n    PowerSeries.cos ℚ - PowerSeries.sin ℚ * sinhSeries\n  let reciprocal : PowerSeries ℚ := denominator⁻¹\n  let a (n : ℕ) : ℚ :=\n    ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) reciprocal\n  ∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, a n = (z : ℚ) ∧ Int.ModEq 10 z 3\n",
+    "state": "preparing",
+    "target_digest": "89ae7a5d2d70b878372e91cd0eb0c24590955f31773cbad1a9b4da59b3b83c29"
+  },
+  "target_id": "proposition"
+}
