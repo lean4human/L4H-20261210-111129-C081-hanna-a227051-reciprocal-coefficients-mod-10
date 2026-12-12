@@ -1,3 +1,5 @@
+import Mathlib.Data.Int.ModEq
+import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.PowerSeries.WellKnown
 
 /-- The positive-index congruence in the first FORMULA of OEIS A227051. -/
