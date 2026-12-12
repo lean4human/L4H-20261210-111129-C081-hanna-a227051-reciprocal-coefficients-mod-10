@@ -31,11 +31,11 @@
         "locator": "OEIS A227051, revision 10, first FORMULA, “a(n) == 3 (mod 10) for n>0 (conjecture).” The NAME, OFFSET, EXAMPLE, and PARI program in PROG specify the sequence.",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna is credited for the conjecture in OEIS A227051. TrureTuring proves the full assertion in D5.S1.Recurrence.Residue.HannaMixedTrigHyperbolicModTen.result at the cited commit.",
-        "revision": "26ec93c38f53bfcba5f98c202da23e2566047022",
-        "sha256": "08608e7793fc0dd9da5d14b644a75515bdf2fa8c1eba7e5167069bff3a2cc525"
+        "revision": "c19c0afe9ae41a024e66efd6ca4051e8110b8d39",
+        "sha256": "3232da51f5ab98d97f610f55376d08b7d5d6a5152b645c6f2141309854667183"
       },
       "state": "preparing",
-      "target_digest": "89ae7a5d2d70b878372e91cd0eb0c24590955f31773cbad1a9b4da59b3b83c29"
+      "target_digest": "2fc947be671d4566c7242052ac14812d471e6944c89f359c815438ffc93d3bda"
     }
   }
 }
